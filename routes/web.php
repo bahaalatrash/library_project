@@ -34,3 +34,25 @@ Route::put('/{id}/status','updateStatus');
 Route::put('/item/{id}/return','returnItem');
 
 });
+
+
+// testing
+
+Route::get('/edit',function (){
+
+$categories = [
+    ['id' => 1, 'name' => 'Fiction'],
+    ['id' => 2, 'name' => 'Non-fiction'],
+    ['id' => 3, 'name' => 'Science'],
+    ['id' => 4, 'name' => 'History'],
+];
+    $book= [
+        ['id' => 1, 'title' => 'Fiction','author' => 'History','category_id' => 1, 'quantity' => 10,'imagepath' => 'images/book1.jpg'],
+        // ['id' => 2, 'title' => 'Non-fiction','author' => 'Science','category_id' => 2, 'quantity' => 5],
+        // ['id' => 3, 'title' => 'Science','author' => 'Math','category_id' => 3, 'quantity' => 8],
+        // ['id' => 4, 'title' => 'History','author' => 'Geography','category_id' => 4, 'quantity' => 12],
+    ];
+
+    return view('books.edit', compact('book', 'categories'));
+});
+Route::post('/',function(){})->name('books.update');

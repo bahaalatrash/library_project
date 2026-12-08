@@ -6,8 +6,6 @@
     <label for="author">Author:</label>
     <input type="text" name="author" required><br>
 
-    <label for="description">Description:</label>
-    <textarea name="description" required></textarea><br>
 
     <label for="category_id">Category:</label>
     <select name="category_id" required>
@@ -24,6 +22,11 @@
     <label for="price">Price:</label>
     <input type="number" name="price" step="0.01" required><br>
 
-    
+    <label for="description">Description:</label>
+    <textarea name="description" ></textarea><br>
+
+    <label for="imagepath">Image:</label>
+    <input type="file" name="imagepath" ><br>
+
     <button type="submit">Add Book</button>
 </form>

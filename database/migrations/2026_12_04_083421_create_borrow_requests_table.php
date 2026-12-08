@@ -17,6 +17,9 @@ return new class extends Migration
             $table->enum('status', ['preparing', 'sent', 'received', 'cancelled']);
             $table->decimal('total_price');
             $table->date('order_date');
+            $table->string('address');
+            $table->enum('payment_method', ['cash', 'ecash']);
+            $table->enum('payment_status', ['paid', 'unpaid']);
             $table->timestamps();
         });
     }
