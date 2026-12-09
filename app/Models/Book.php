@@ -16,6 +16,8 @@ use Illuminate\Database\Eloquent\Model;
     'description',
     'image_path'
 )]
+
+//luna 
 class Book extends Model
 {
 
