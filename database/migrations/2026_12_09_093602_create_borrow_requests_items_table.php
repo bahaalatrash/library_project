@@ -11,9 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('borrow_request_items', function (Blueprint $table) {
+        Schema::create('borrow_requests_items', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('borrow_request_id');
+              $table->foreignId('borrow_request_id');
             $table->foreignId('book_id');
             $table->integer('quantity');
             // $table->decimal('book_price');
@@ -29,6 +29,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('borrow_request_items');
+        Schema::dropIfExists('borrow_requests_items');
     }
 };

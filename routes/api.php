@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\BookController;
 use App\Http\Controllers\Api\BorrowRequestController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -20,5 +21,20 @@ Route::post('/{id}/cancel');
 Route::post('/{id}/receive');
 Route::put('/{id}/update','update');
 Route::get('/details','show');
+
+});
+
+
+
+// books
+Route::prefix('books')->controller(BookController::class)->group(function(){
+Route::post('/','store');
+Route::get('/','index');
+Route::get('/{book}','show');
+Route::put('/{book}/update','update');
+Route::delete('/{book}','destroy');
+
+
+
 
 });
