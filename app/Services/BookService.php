@@ -22,10 +22,12 @@ class BookService
     }
 
     private function deleteImage(?string $path)
-    {
-        Storage::disk('public')->delete($path);
+    {         //added a if condition to check if the path is not null and if the file exists before attempting to delete it
+        if ($path && Storage::disk('public')->exists($path)) {
+            Storage::disk('public')->delete($path);
+        }
     }
-
+    // web
     public function create(array $data, ?UploadedFile $image = null)
     {
 
@@ -90,6 +92,10 @@ class BookService
     //     return $book;
     // }
 
+
+
+
+    //done
     public function show(Book $book)
     {
 

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Web;
 
+use App\Enums\BorrowRequestStatus;
 use App\Http\Controllers\Controller;
 use App\Models\BorrowRequest;
 use App\Services\BorrowRequestService;
@@ -10,29 +11,59 @@ use Illuminate\Http\Request;
 class BorrowRequestController extends Controller
 {
     public function __construct(protected BorrowRequestService $borrowRequestService) {}
+    // done
     public function index()
     {
-        $borrowRequests = BorrowRequest::all();
-        return view('borrow-requests.index', compact('borrowRequests'));
+        $statuses = BorrowRequestStatus::cases();
+        $borrowRequests = $this->borrowRequestService->index();
+        return view('borrow-requests.index', compact('borrowRequests', 'statuses'));
     }
 
-    
+
     public function borrowrequest() {}
+
+
+
+    ///done partly
+
     public function filter(String $status)
     {
         $borrowRequests = BorrowRequest::where('status', $status)->get();
-        return view('borrow-requests.index', compact('borrowRequests'));
+        $statuses = BorrowRequestStatus::cases();
+        return view('borrow-requests.index', compact('borrowRequests', 'statuses'));
     }
+
+
 
     public function updateStatus(BorrowRequest $borrowRequest, string $status)
     {
-        $this->borrowRequestService->updateStatus($borrowRequest, $status);
+        $this->borrowRequestService->sent($borrowRequest, $status);
         return redirect()->back();
     }
+
+
+    public function updatePaymentStatus(BorrowRequest $borrowRequest, string $paymentStatus)
+    {
+        $this->borrowRequestService->updatePaymentStatus($borrowRequest, $paymentStatus);
+        return redirect()->back();
+    }
+
+
+
+    //done
     public function show(BorrowRequest $borrowRequest)
     {
-        $borrowRequest->load('BorrowRequestsItems');
+        $borrowRequest = $this->borrowRequestService->show($borrowRequest);
+
         return view('borrow-requests.show', compact('borrowRequest'));
     }
+
+
+
+
+
+
+
+
     public function returnItem() {}
 }

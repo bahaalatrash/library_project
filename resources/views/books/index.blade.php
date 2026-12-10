@@ -33,3 +33,4 @@
         @endforeach
     </tbody>
 </table>
+<a href="{{ route('books.create') }}">add book</a>

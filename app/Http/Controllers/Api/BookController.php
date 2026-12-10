@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\BookeStoreRequest;
 use App\Http\Requests\BookeUpdateRequest;
+use App\Http\Requests\BookStoreRequest;
 use App\Models\Book;
 use App\Services\BookService;
 use Illuminate\Http\Request;
@@ -26,7 +27,7 @@ class BookController extends Controller
         ]);
     }
 
-    public function store(BookeStoreRequest $request)
+    public function store(BookStoreRequest $request)
     {
 
         $data = $request->validated();

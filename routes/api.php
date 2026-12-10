@@ -10,31 +10,24 @@ Route::get('/user', function (Request $request) {
 })->middleware('auth:sanctum');
 
 
-Route::prefix('borrow-requests')->controller(BorrowRequestController::class)->group(function(){
+Route::prefix('borrow-requests')->controller(BorrowRequestController::class)->group(function () {
 
-
-
-Route::get('/','index');
-Route::post('/','store');
-Route::get('/{id}','borrowrequest');
-Route::post('/{id}/cancel');
-Route::post('/{id}/receive');
-Route::put('/{id}/update','update');
-Route::get('/details','show');
-
+    Route::get('/', 'index');
+    Route::post('/', 'store');
+    Route::get('/details/{borrowRequest}', 'show');
+    Route::put('/{borrowRequest}/update', 'update');
+    Route::put('/{borrowRequest}/cancel', 'cancel');
+    //recive borrow request
+    Route::put('/{borrowRequest}/receive', 'receive');
 });
 
 
 
 // books
-Route::prefix('books')->controller(BookController::class)->group(function(){
-Route::post('/','store');
-Route::get('/','index');
-Route::get('/{book}','show');
-Route::put('/{book}/update','update');
-Route::delete('/{book}','destroy');
-
-
-
-
+Route::prefix('books')->controller(BookController::class)->group(function () {
+    Route::post('/', 'store');
+    Route::get('/', 'index');
+    Route::get('/{book}', 'show');
+    Route::put('/{book}/update', 'update');
+    Route::delete('/{book}', 'destroy');
 });
