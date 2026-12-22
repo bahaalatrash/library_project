@@ -28,7 +28,7 @@ class BorrowRequestController extends Controller
 
     public function filter(String $status)
     {
-        $borrowRequests = BorrowRequest::where('status', $status)->get();
+        $borrowRequests = BorrowRequest::where('status', $status)->paginate(10);
         $statuses = BorrowRequestStatus::cases();
         return view('borrow-requests.index', compact('borrowRequests', 'statuses'));
     }

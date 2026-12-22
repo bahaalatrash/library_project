@@ -3,6 +3,8 @@
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Web\BookController;
 use App\Http\Controllers\Web\BorrowRequestController;
+use App\Http\Controllers\Web\NotificationsController;
+use App\Http\Controllers\Web\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -11,7 +13,7 @@ Route::get('/', function () {
 
 Route::get('/dashboard', function () {
     return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+})->name('dashboard');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -69,3 +71,32 @@ Route::prefix('books')->controller(BookController::class)->group(function () {
 // Route::put('/books/{book}', [BookController::class, 'update'])->name('books.update');
 
 // Route::delete('/books/{book}', [BookController::class, 'destroy'])->name('books.destroy');
+
+
+
+
+
+////// notifications
+Route::prefix('notifications')
+    ->controller(NotificationsController::class)
+    ->group(function () {
+
+        Route::get('/', 'index')->name('notifications.index');
+        Route::get('/unread', 'unread')->name('notifications.unread');
+
+        Route::patch('/{notificationId}/read', 'markAsRead')
+            ->name('notifications.read');
+
+        Route::patch('/read-all', 'markAllAsRead')
+            ->name('notifications.read-all');
+
+    });
+
+
+
+    Route::prefix('users')->controller(UserController::class)->group(function () {
+        Route::get('/', 'index')->name('users.index');
+        Route::get('/show/{user}', 'show')->name('users.show');
+    });
+
+

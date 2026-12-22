@@ -18,4 +18,7 @@ class BorrowRequestItem extends Model
     public function BorrowRequest(){
         return $this->hasOne(BorrowRequest::class,'borrow_request_id');
     }
+    public function Book(){
+        return $this->belongsTo(Book::class,'book_id');
+    }
 }

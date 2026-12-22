@@ -5,6 +5,9 @@ namespace App\Services;
 use App\Exceptions\ApiException;
 use App\Models\Book;
 use App\Models\BorrowRequest;
+use App\Models\User;
+use App\Notifications\BorrowRequestStatusNotification;
+use App\Notifications\NewBorrowRequestNotification;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 
@@ -61,8 +64,8 @@ class BorrowRequestService
 
             $borrowRequest = BorrowRequest::create([
                 'user_id' => auth()->id(),
-                'price' => $this->calculateTotalPrice($items), // count price from items
-                'date' => now(),
+                'total_price' => $this->calculateTotalPrice($items), // count price from items
+                'order_date' => now(),
                 'status' => 'preparing',
                 'address' => $data['address'],
                 'payment_method' => $data['payment_method'],
@@ -71,7 +74,15 @@ class BorrowRequestService
 
             $borrowRequest->BorrowRequestsItems()->createMany($items);
 
-            return $borrowRequest->load('BorrowRequestsItems');
+            $admin =  User::where('role', 'admin')->first();
+
+            if ($admin) {
+                $admin->notify(
+                    new NewBorrowRequestNotification($borrowRequest->load('user'))
+                );
+            }
+
+            return $borrowRequest->load('BorrowRequestsItems', 'user');
         });
     }
 
@@ -105,6 +116,13 @@ class BorrowRequestService
     {
 
         $borrowRequest->update(['status' => $status]);
+
+        $borrowRequest->user->notify(
+            new BorrowRequestStatusNotification(
+                $borrowRequest,
+                $status
+            )
+        );
     }
 
 
@@ -130,6 +148,14 @@ class BorrowRequestService
             }
 
             $borrowRequest->update(['status' => $status]);
+
+
+            $borrowRequest->user->notify(
+                new BorrowRequestStatusNotification(
+                    $borrowRequest,
+                    $status
+                )
+            );
         });
     }
 
@@ -163,7 +189,7 @@ class BorrowRequestService
     public function show(BorrowRequest $borrowRequest)
     {
 
-        return $borrowRequest->load('BorrowRequestsItems', 'user');
+        return $borrowRequest->load('BorrowRequestsItems.Book', 'user');
     }
 
 

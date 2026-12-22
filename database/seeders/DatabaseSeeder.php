@@ -15,13 +15,16 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-         User::factory(10)->create();
 
-        // User::factory()->create([
-        //     'name' => 'Test User',
-        //     'email' => 'test@example.com',
-        // ]);
-
+        User::factory()->create([
+            'name' => 'admin',
+            'email' => 'admin@admin',
+            'password' => bcrypt('adminadmin'),
+            'phone' => '----------',
+            'address' => '----------',
+            'role' => 'admin',
+        ]);
+       /// User::factory(10)->create();
 
         $this->call([
             CategorySeeder::class,
@@ -29,5 +32,6 @@ class DatabaseSeeder extends Seeder
             BorrowRequestSeeder::class,
             BorrowRequestItemSeeder::class,
         ]);
+
     }
 }

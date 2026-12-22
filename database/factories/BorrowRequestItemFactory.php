@@ -20,7 +20,7 @@ class BorrowRequestItemFactory extends Factory
         return [
             "borrow_request_id" => fake()->numberBetween(1, 5),
             "book_id" => fake()->numberBetween(1, 5),
-            "quantity" => 1,
+            "quantity" => fake()->numberBetween(1, 5),
             "return_date" => now()->addDays(7),
         ];
     }

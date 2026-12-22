@@ -18,7 +18,7 @@ class BookFactory extends Factory
     public function definition(): array
     {
         return [
-            "title" => fake()->title(),
+            "title" => fake()->sentence(3),
             "author" => fake()->name(),
             "category_id" => fake()->numberBetween(1, 5),
             "quantity" => fake()->numberBetween(1, 200),

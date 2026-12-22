@@ -15,7 +15,7 @@ class CustomerMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
-          if (auth()->check() && auth()->user()->type === 'customer') {
+          if (auth()->check() && auth()->user()->role === 'customer') {
             return $next($request);
         }
 
