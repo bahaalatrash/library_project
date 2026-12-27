@@ -98,7 +98,7 @@ class BookController extends Controller
 
 
 
-    
+
     public function destroy(Book $book)
     {
         $this->bookService->destroy($book);

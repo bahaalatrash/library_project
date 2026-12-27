@@ -4,6 +4,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Web\BookController;
 use App\Http\Controllers\Web\BorrowRequestController;
 use App\Http\Controllers\Web\NotificationsController;
+use App\Http\Controllers\Web\ReportController;
 use App\Http\Controllers\Web\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -100,3 +101,6 @@ Route::prefix('notifications')
     });
 
 
+///reports
+Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
+Route::post('/reports/borrowed-books', [ReportController::class, 'borrowedBooksReport'])->name('reports.borrowedBooks');

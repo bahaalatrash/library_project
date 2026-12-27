@@ -19,11 +19,16 @@ use Illuminate\Database\Eloquent\Model;
 class BorrowRequest extends Model
 {
     use HasFactory;
-    public function BorrowRequestsItems (){
-        return $this->hasMany(BorrowRequestItem::class,'borrow_request_id');
+
+    public function borrowRequestsItems (){
+        return $this->hasMany(BorrowRequestItem::class,'borrow_request_id','id');
     }
     public function user(){
         return $this->belongsTo(User::class);
+    }
+    
+    public function books(){
+        return $this->belongsToMany(Book::class, 'borrow_request_items', 'borrow_request_id', 'book_id');
     }
 
 }

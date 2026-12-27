@@ -2,10 +2,12 @@
 
 namespace App\Enums;
 
-enum BorrowRequestStatus:string
+enum BorrowRequestStatus: string
 {
-  case PREPARING ='preparing';
-  case SENT = 'sent';
-  case RECEIVED = 'received';
-  case CANCELLED='cancelled';
+    case PENDING = 'pending';
+    case REJECTED = 'rejected';
+    case PREPARING = 'preparing';
+    case SENT = 'sent';
+    case RECEIVED = 'received';
+    case CANCELLED = 'cancelled';
 }

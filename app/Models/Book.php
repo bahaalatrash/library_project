@@ -17,7 +17,7 @@ use Illuminate\Database\Eloquent\Model;
     'image_path'
 )]
 
-//luna 
+//luna
 class Book extends Model
 {
 
@@ -34,4 +34,20 @@ class Book extends Model
 
         return $this->belongsToMany(Favorite::class);
     }
+
+
+
+
+    public function borrowRequestItems()
+    {
+        return $this->hasMany(BorrowRequestItem::class, 'book_id', 'id');
+    }
+
+
+    public function borrowRequests()
+    {
+        return $this->belongsToMany(BorrowRequest::class, 'borrow_request_items', 'book_id', 'borrow_request_id');
+    }
+
+
 }

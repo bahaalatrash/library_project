@@ -55,35 +55,36 @@ class BorrowRequestService
 
 
 
-    /// api
+    /// api // done
     public function store(array $data, array $items)
     {
-        ///add transaction
+        ///add transaction/////done
 
-        return DB::transaction(function () use ($data, $items) {
+        $borrowRequest =  DB::transaction(function () use ($data, $items) {
 
             $borrowRequest = BorrowRequest::create([
                 'user_id' => auth()->id(),
                 'total_price' => $this->calculateTotalPrice($items), // count price from items
                 'order_date' => now(),
-                'status' => 'preparing',
+                'status' => 'pending',
                 'address' => $data['address'],
                 'payment_method' => $data['payment_method'],
                 'payment_status' => 'unpaid',
             ]);
 
             $borrowRequest->BorrowRequestsItems()->createMany($items);
-
-            $admin =  User::where('role', 'admin')->first();
-
-            if ($admin) {
-                $admin->notify(
-                    new NewBorrowRequestNotification($borrowRequest->load('user'))
-                );
-            }
-
-            return $borrowRequest->load('BorrowRequestsItems', 'user');
+            return $borrowRequest;
         });
+
+        $admin =  User::where('role', 'admin')->first();
+
+        if ($admin) {
+            $admin->notify(
+                new NewBorrowRequestNotification($borrowRequest->load('user'))
+            );
+        }
+
+        return $borrowRequest->load('BorrowRequestsItems', 'user');
     }
 
 
@@ -111,7 +112,7 @@ class BorrowRequestService
 
 
 
-    // weeb admin
+    // weeb admin   /// user for web and api
     public function updateStatus($borrowRequest, $status)
     {
 
@@ -132,14 +133,14 @@ class BorrowRequestService
     }
 
 
-    //done
+    //done not yet
     public function sent($borrowRequest, $status)
     {
+        ////remeber to lock data base when you sent or update a row in database
+        $borrowRequest =  DB::transaction(function () use ($borrowRequest, $status) {
 
-        return DB::transaction(function () use ($borrowRequest, $status) {
-            if ($borrowRequest->status == 'cancelled' || $borrowRequest->status == 'received') {
-
-                throw new ApiException("Cannot update status of a cancelled or received borrow request", 400);
+            if (!$borrowRequest->status === 'preparing') {
+                throw new ApiException("Cannot sent order not in preparing list ", 400);
             }
 
 
@@ -149,14 +150,16 @@ class BorrowRequestService
 
             $borrowRequest->update(['status' => $status]);
 
-
-            $borrowRequest->user->notify(
-                new BorrowRequestStatusNotification(
-                    $borrowRequest,
-                    $status
-                )
-            );
+            return $borrowRequest;
         });
+
+
+        $borrowRequest->user->notify(
+            new BorrowRequestStatusNotification(
+                $borrowRequest,
+                $status
+            )
+        );
     }
 
 
@@ -170,8 +173,6 @@ class BorrowRequestService
             ->latest()
             ->paginate(3);
     }
-
-
 
 
 

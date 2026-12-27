@@ -11,6 +11,7 @@ use Illuminate\Http\Request;
 class BorrowRequestController extends Controller
 {
     public function __construct(protected BorrowRequestService $borrowRequestService) {}
+
     // done
     public function index()
     {
@@ -20,7 +21,7 @@ class BorrowRequestController extends Controller
     }
 
 
-    public function borrowrequest() {}
+    ///// try to solve statuses issue /bahaa 24/12
 
 
 
@@ -35,13 +36,17 @@ class BorrowRequestController extends Controller
 
 
 
+    ///new and done
     public function updateStatus(BorrowRequest $borrowRequest, string $status)
     {
-        $this->borrowRequestService->sent($borrowRequest, $status);
+        if ($status === 'sent') {
+            $this->borrowRequestService->sent($borrowRequest, 'sent');
+        } else {
+            $this->borrowRequestService->updateStatus($borrowRequest, $status);
+        }
         return redirect()->back();
     }
-
-
+    //done
     public function updatePaymentStatus(BorrowRequest $borrowRequest, string $paymentStatus)
     {
         $this->borrowRequestService->updatePaymentStatus($borrowRequest, $paymentStatus);

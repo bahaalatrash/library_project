@@ -8,7 +8,7 @@
                 <span>Dashboard</span>
             </a>
 
-            <a href="#" class="sidebar-nav-link">
+            <a href="{{ route('books.index') }}" class="sidebar-nav-link">
                 <i class="bi bi-journal-bookmark-fill"></i>
                 <div>
                     <div class="lh-1">Books</div>
@@ -36,7 +36,7 @@
 
         <div class="sidebar-section-label">Analytics & System</div>
         <nav class="nav flex-column">
-            <a href="#" class="sidebar-nav-link">
+            <a href="{{ route('reports.index') }}" class="sidebar-nav-link">
                 <i class="bi bi-bar-chart-line-fill"></i>
                 <div>
                     <div class="lh-1">Reports</div>
@@ -44,7 +44,7 @@
                 </div>
             </a>
 
-      
+
         </nav>
     </div>
 
@@ -96,7 +96,7 @@
 
             <div class="sidebar-section-label">Analytics & System</div>
             <nav class="nav flex-column">
-                <a href="#" class="sidebar-nav-link">
+                <a href="" class="sidebar-nav-link">
                     <i class="bi bi-bar-chart-line-fill"></i>
                     <span>Reports</span>
                 </a>

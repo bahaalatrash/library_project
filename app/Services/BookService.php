@@ -31,14 +31,25 @@ class BookService
     public function create(array $data, ?UploadedFile $image = null)
     {
 
-        $data['available_quantity'] = $data['quantity'];
+
 
         if ($image) {
 
             $data['image_path'] = $this->storeImage($image);
         }
 
-        return Book::query()->create($data)->load('category');
+        return Book::query()->create([
+
+            "category_id" => $data['category_id'],
+            "title" => $data['title'],
+            "author" => $data['author'],
+            "quantity" => $data['quantity'],
+            "available_quantity" => $data['quantity'],
+            "price" => $data['price'],
+            "description" => $data['description'],
+            "image_path" => $data['image_path']
+
+        ]);
     }
 
     public function list(array $filters)

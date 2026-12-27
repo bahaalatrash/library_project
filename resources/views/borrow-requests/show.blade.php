@@ -1,6 +1,3 @@
-
-
-
 @extends('layouts.app')
 
 @section('title', 'Borrow Request Details | Library Hub')
@@ -36,7 +33,8 @@
                             style="background-color: rgba(138, 213, 195, 0.35); color: var(--dark-teal);">
                             {{ $borrowRequest->status }}
                         </span>
-                        <span class="badge rounded-pill px-3 py-1 text-capitalize {{ $borrowRequest->payment_status === 'paid' ? '' : 'bg-warning-subtle text-warning-emphasis' }}"
+                        <span
+                            class="badge rounded-pill px-3 py-1 text-capitalize {{ $borrowRequest->payment_status === 'paid' ? '' : 'bg-warning-subtle text-warning-emphasis' }}"
                             style="{{ $borrowRequest->payment_status === 'paid' ? 'background-color: rgba(0, 114, 103, 0.14); color: var(--dark-teal);' : '' }}">
                             {{ $borrowRequest->payment_status }}
                         </span>
@@ -52,20 +50,44 @@
                         method="POST" class="d-inline">
                         @csrf
                         @method('PUT')
-                        <button type="submit"
-                            class="btn btn-sm btn-teal rounded-3 px-3 py-2 fw-semibold"
+                        <button type="submit" class="btn btn-sm btn-teal rounded-3 px-3 py-2 fw-semibold"
                             onclick="return confirm('Are you sure you want to sent this borrow request?')">Sent</button>
                     </form>
                 @endif
 
-                @if ($borrowRequest->payment_status === 'unpaid' && ($borrowRequest->status === 'sent' || $borrowRequest->status === 'preparing'))
+
+
+                @if ($borrowRequest->status === 'pending')
+                    <form
+                        action="{{ route('borrow-requests.updateStatus', ['borrowRequest' => $borrowRequest->id, 'status' => 'preparing']) }}"
+                        method="POST" class="d-inline">
+                        @csrf
+                        @method('PUT')
+                        <button type="submit" class="btn btn-sm btn-teal rounded-3 px-2 py-1 fw-semibold me-1"
+                            onclick="return confirm('Are you sure you want to sent this borrow request?')">Accept</button>
+                    </form>
+
+
+                    <form
+                        action="{{ route('borrow-requests.updateStatus', ['borrowRequest' => $borrowRequest->id, 'status' => 'rejected']) }}"
+                        method="POST" class="d-inline">
+                        @csrf
+                        @method('PUT')
+                        <button type="submit" class="btn btn-sm btn-teal rounded-3 px-2 py-1 fw-semibold me-1"
+                            onclick="return confirm('Are you sure you want to sent this borrow request?')">Reject</button>
+                    </form>
+                @endif
+
+
+                @if (
+                    $borrowRequest->payment_status === 'unpaid' &&
+                        ($borrowRequest->status === 'sent' || $borrowRequest->status === 'preparing'))
                     <form
                         action="{{ route('borrow-requests.updatePaymentStatus', ['borrowRequest' => $borrowRequest->id, 'paymentStatus' => 'paid']) }}"
                         method="POST" class="d-inline">
                         @csrf
                         @method('PUT')
-                        <button type="submit"
-                            class="btn btn-sm rounded-3 px-3 py-2 fw-semibold"
+                        <button type="submit" class="btn btn-sm rounded-3 px-3 py-2 fw-semibold"
                             style="background-color: rgba(138, 213, 195, 0.45); color: var(--dark-teal); border: 1px solid rgba(0, 114, 103, 0.25);"
                             onclick="return confirm('Are you sure you want to mark this borrow request as paid?')">
                             Paid</button>
@@ -123,15 +145,13 @@
                 </div>
                 <span class="badge rounded-pill px-3 py-2 fw-semibold"
                     style="background-color: rgba(138, 213, 195, 0.35); color: var(--dark-teal);">
-                    {{ $borrowRequest->BorrowRequestsItems->count() }} {{ \Illuminate\Support\Str::plural('Item', $borrowRequest->BorrowRequestsItems->count()) }}
+                    {{ $borrowRequest->BorrowRequestsItems->count() }}
+                    {{ \Illuminate\Support\Str::plural('Item', $borrowRequest->BorrowRequestsItems->count()) }}
                 </span>
             </div>
 
-            <button class="btn btn-sm rounded-3 px-3 py-2 fw-semibold d-inline-flex align-items-center gap-2"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#requestItemsCollapse"
-                aria-expanded="false"
+            <button class="btn btn-sm rounded-3 px-3 py-2 fw-semibold d-inline-flex align-items-center gap-2" type="button"
+                data-bs-toggle="collapse" data-bs-target="#requestItemsCollapse" aria-expanded="false"
                 aria-controls="requestItemsCollapse"
                 style="background-color: var(--main-white); color: var(--dark-teal); border: 1px solid rgba(0, 114, 103, 0.2);">
                 <span>Show Items</span>
@@ -146,7 +166,7 @@
                         <tr class="small" style="background-color: var(--main-white); color: var(--dark-teal);">
                             <th class="border-0 rounded-start-3 py-3 px-3">#</th>
                             <th class="border-0 py-3 px-3">Book</th>
-                                                        <th class="border-0 py-3 px-3">Return Date</th>
+                            <th class="border-0 py-3 px-3">Return Date</th>
 
                             <th class="border-0 py-3 px-3">Quantity</th>
                             <th class="border-0 rounded-end-3 py-3 px-3 text-end">Price</th>
@@ -159,7 +179,7 @@
                                 <td class="px-3 fw-semibold text-dark">
                                     {{ $item->book->title ?? ($item->title ?? '—') }}
                                 </td>
-                                 <td class="px-3 fw-semibold text-dark">
+                                <td class="px-3 fw-semibold text-dark">
                                     {{ $item->return_date ?? ($item->return_date ?? '—') }}
                                 </td>
                                 <td class="px-3 text-muted">{{ $item->quantity ?? 1 }}</td>

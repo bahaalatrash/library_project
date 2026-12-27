@@ -15,10 +15,15 @@ use Illuminate\Database\Eloquent\Model;
 class BorrowRequestItem extends Model
 {
     use HasFactory;
-    public function BorrowRequest(){
-        return $this->hasOne(BorrowRequest::class,'borrow_request_id');
-    }
-    public function Book(){
-        return $this->belongsTo(Book::class,'book_id');
+
+
+public function borrowRequest()
+{
+    return $this->belongsTo(BorrowRequest::class, 'borrow_request_id', 'id');
+}
+
+
+    public function book(){
+        return $this->belongsTo(Book::class,'book_id','id');
     }
 }

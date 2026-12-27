@@ -23,7 +23,7 @@ class BorrowRequestStoreRequest extends FormRequest
      * @return array<string, ValidationRule|array<mixed>|string>
      */
     public function rules(): array
-    { /// add validation for quantity  and days
+    { /// add validation for quantity  and days//done
         return [
             "address"=>['required', 'string'],
             "payment_method"=>['required',Rule::enum(PaymentMethod::class)],
