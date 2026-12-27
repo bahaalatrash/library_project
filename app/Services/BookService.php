@@ -47,37 +47,34 @@ class BookService
             "available_quantity" => $data['quantity'],
             "price" => $data['price'],
             "description" => $data['description'],
-            "image_path" => $data['image_path']
+            "image_path" => $data['image_path'] ?? null
 
         ]);
     }
 
     public function list(array $filters)
     {
-
         $book = Book::query()->with('category');
 
         if (isset($filters['category_id'])) {
-
             $book->where('category_id', $filters['category_id']);
         }
-        $search = $filters['search'] ?? null;
-        $search = $filters['search'];
-        if ($search) {
 
-            $book->where(function ($query)
-            use ($search) {
-                $query()->where('name', 'like', "%$search%")
-                    ->orWhereHas('category', function ($query)
-                    use ($search) {
-                        $query()->where('name', 'like', "%$search%");
+        $search = $filters['search'] ?? null;
+
+        if ($search) {
+            $book->where(function ($query) use ($search) {
+
+                $query->where('name', 'like', "%$search%")
+                    ->orWhereHas('category', function ($query) use ($search) {
+
+                        $query->where('name', 'like', "%$search%");
                     });
             });
         }
 
         return $book->latest()->paginate(10);
     }
-
 
 
 
@@ -92,19 +89,6 @@ class BookService
             ->latest()
             ->paginate(10);
     }
-
-
-
-
-    ///luna
-    // public function show(Book $book)
-    // {
-
-    //     return $book;
-    // }
-
-
-
 
     //done
     public function show(Book $book)
