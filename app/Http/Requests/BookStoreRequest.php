@@ -23,6 +23,7 @@ class BookStoreRequest extends FormRequest
     public function rules(): array
     {
         return [
+            "category_id"=>['required','integer','exists:categories,id'],
             "title" => ['required', 'string'],
             "author" => ['required', 'string'],
             "quantity" => ['required', 'integer'],

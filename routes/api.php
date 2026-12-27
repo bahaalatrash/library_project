@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\BookController;
 use App\Http\Controllers\Api\BorrowRequestController;
+use App\Http\Controllers\Api\ReportController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -34,7 +35,6 @@ Route::get('/{book}','show');
 Route::put('/{book}/update','update');
 Route::delete('/{book}','destroy');
 
-
-
-
 });
+
+Route::get('/reports',[ReportController::class,'borrowedBooksReport']);

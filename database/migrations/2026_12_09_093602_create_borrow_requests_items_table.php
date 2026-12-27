@@ -13,13 +13,12 @@ return new class extends Migration
     {
         Schema::create('borrow_requests_items', function (Blueprint $table) {
             $table->id();
-              $table->foreignId('borrow_request_id');
-            $table->foreignId('book_id');
-            $table->integer('quantity');
-            // $table->decimal('book_price');
+            $table->foreignId('borrow_request_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('book_id')->constrained()->cascadeOnDelete();
+            $table->unsignedBigInteger('quantity');
+            $table->decimal('book_price',10,2);
             $table->date('return_date');
-            $table->date('returned_at');
-            // $table->timestamp('reminder_at');
+            $table->date('returned_at')->nullable();
             $table->timestamps();
         });
     }

@@ -3,6 +3,7 @@
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Web\BookController;
 use App\Http\Controllers\Web\BorrowRequestController;
+use App\Http\Controllers\Web\ReportController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -90,3 +91,6 @@ Route::get('/books/{book}/edit', [BookController::class, 'edit'])->name('books.e
 Route::put('/books/{book}', [BookController::class, 'update'])->name('books.update');
 
 Route::delete('/books/{book}', [BookController::class, 'destroy'])->name('books.destroy');
+
+Route::get('/reports/borrowed-books', [ReportController::class, 'borrowedBooksReport'])->middleware('auth')->name('reports.borrowed-books');
+

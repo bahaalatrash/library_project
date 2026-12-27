@@ -10,14 +10,14 @@ use Illuminate\Database\Eloquent\Model;
     'category_id',
     'title',
     'author',
-    'quatity',
+    'quantity',
     'available_quantity',
     'price',
     'description',
     'image_path'
 )]
 
-//luna 
+//luna
 class Book extends Model
 {
 
