@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\BorrowRequest;
+use App\Enums\BorrowRequestStatus;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
 
@@ -10,18 +11,12 @@ class ReportService
 {
     public function borrowedBooksReport(array $data): Collection
     {
-        $requests = $this->orderInDate($data['start_date'], $data['end_date']);
+        $requests = $this->orderInDate(
+            $data['start_date'],
+            $data['end_date']
+        );
 
-        foreach ($requests as $key => $request) {
-            $status = $request->status?->value ?? $request->status;
-
-            if ($status !== 'pending' && $status !== 'received') {
-                unset($requests[$key]);
-            }
-        }
-
-        $items = collect($requests)
-            ->values()
+        $items = $requests
             ->pluck('borrowRequestsItems')
             ->flatten(1)
             ->filter();
@@ -29,16 +24,15 @@ class ReportService
         return $this->aggregateByBook($items);
     }
 
-    // helper
-    public function orderInDate(string $startDate, string $endDate): array
+    public function orderInDate(string $startDate, string $endDate): Collection
     {
         $start = Carbon::parse($startDate)->startOfDay();
         $end = Carbon::parse($endDate)->endOfDay();
 
         return BorrowRequest::with('borrowRequestsItems.book')
+            ->where('status', BorrowRequestStatus::RECEIVED->value)
             ->whereBetween('order_date', [$start, $end])
-            ->get()
-            ->all();
+            ->get();
     }
 
     public function aggregateByBook(Collection $items): Collection
@@ -46,12 +40,13 @@ class ReportService
         return $items
             ->groupBy('book_id')
             ->map(function ($bookItems) {
+
                 $book = $bookItems->first()->book;
 
                 return [
-                    'book_title'     => $book?->title ?? $book?->name ?? '—',
-                    'author'         => $book?->author,
-                    'borrow_count'   => $bookItems->count(),
+                    'book_title' => $book?->title ?? '—',
+                    'author' => $book?->author,
+                    'borrow_count' => $bookItems->count(),
                     'total_quantity' => $bookItems->sum('quantity'),
                 ];
             });
